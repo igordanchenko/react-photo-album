@@ -11,7 +11,7 @@ infinite scroll, and ships with full TypeScript types.
 
 ## Common Commands
 
-- **Build**: `npm run build` (clean + tsc + vite + rollup dts + sass + postcss)
+- **Build**: `npm run build` (clean + tsc + vite + rollup dts + lightningcss)
 - **Dev server**: `npm run dev` (vite dev server using `dev/vite.config.ts`)
 - **Watch mode**: `npm start` (clean + parallel watch builds)
 - **Test**: `npm test` (vitest run, 100% coverage threshold required)
@@ -57,8 +57,10 @@ The library ships multiple entry points: `.` (main), `./ssr`, `./scroll`,
 ### Build Pipeline
 
 TypeScript check → Vite library build (multiple entries, no minification,
-`"use client"` directives via inline Rollup plugin) → Rollup DTS bundling → Sass
-compilation → PostCSS (autoprefixer + cssnano).
+`"use client"` directives via inline Rollup plugin) → Rollup DTS bundling →
+`lightningcss-build` (bundles `@import`s, lowers nesting, minifies).
+
+Browser targets come from `.browserslistrc` (`baseline 2022 with downstream`).
 
 ## Testing
 
