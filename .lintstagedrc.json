@@ -1,4 +1,5 @@
 {
   "*.{js,cjs,mjs,ts,cts,mts,jsx,tsx}": ["oxlint --fix --no-error-on-unmatched-pattern", "oxfmt"],
-  "!*.{js,cjs,mjs,ts,cts,mts,jsx,tsx}": "oxfmt --no-error-on-unmatched-pattern"
+  "!*.{js,cjs,mjs,ts,cts,mts,jsx,tsx,css}": "oxfmt --no-error-on-unmatched-pattern",
+  "*.css": ["stylelint", "oxfmt"]
 }

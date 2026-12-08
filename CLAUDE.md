@@ -16,8 +16,12 @@ infinite scroll, and ships with full TypeScript types.
 - **Watch mode**: `npm start` (clean + parallel watch builds)
 - **Test**: `npm test` (vitest run, 100% coverage threshold required)
 - **Test with UI**: `npm run test:ui`
-- **Lint**: `npm run lint` (oxlint, type-aware: `correctness` category + a few
-  opt-ins in `.oxlintrc.json`)
+- **Lint**: `npm run lint` (runs `lint:js` and `lint:css`)
+  - `lint:js`: oxlint, type-aware: `correctness` category + a few opt-ins in
+    `.oxlintrc.json`
+  - `lint:css`: stylelint with `stylelint-config-recommended` and
+    `stylelint-plugin-use-baseline`, which rejects CSS features newer than the
+    Baseline year in `.browserslistrc`
 - **Format**: `npm run format` (oxfmt, writes in place)
 - **Full CI**: `npm run ci` (build + test + lint + size)
 
@@ -61,6 +65,7 @@ TypeScript check → Vite library build (multiple entries, no minification,
 `lightningcss-build` (bundles `@import`s, lowers nesting, minifies).
 
 Browser targets come from `.browserslistrc` (`baseline 2022 with downstream`).
+Keep the `available` year in `stylelint.config.js` in sync with it.
 
 ## Testing
 
