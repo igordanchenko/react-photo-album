@@ -72,7 +72,7 @@ jobs:
 
   examples:
     name: Examples
-    if: always()
+    if: ${{ !cancelled() }}
     needs: [discover, build]
     runs-on: ubuntu-latest
     timeout-minutes: 5
