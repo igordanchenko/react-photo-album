@@ -6,12 +6,7 @@ import type { ClickHandlerProps, CommonPhotoAlbumProps, Photo, Render, RenderTra
 import Offscreen from "./Offscreen";
 import useIntersectionObserver from "./useIntersectionObserver";
 
-enum Status {
-  IDLE,
-  LOADING,
-  ERROR,
-  FINISHED,
-}
+type Status = "idle" | "loading" | "error" | "finished";
 
 /** InfiniteScroll component props. */
 export type InfiniteScrollProps<TPhoto extends Photo = Photo> = {
@@ -67,7 +62,7 @@ export default function InfiniteScroll<TPhoto extends Photo>({
   fetchRootMargin = "800px",
   offscreenRootMargin = "2000px",
 }: InfiniteScrollProps<TPhoto>) {
-  const [status, setStatus] = useState<Status>(Status.IDLE);
+  const [status, setStatus] = useState<Status>("idle");
   const [photos, setPhotos] = useState<(readonly TPhoto[])[]>(() => (initialPhotos ? [initialPhotos] : []));
 
   const { observe, unobserve } = useIntersectionObserver(fetchRootMargin, scrollContainer);
@@ -101,24 +96,24 @@ export default function InfiniteScroll<TPhoto extends Photo>({
     if (fetching.current) return;
 
     const updateStatus = (newStatus: Status) => {
-      fetching.current = newStatus === Status.LOADING;
+      fetching.current = newStatus === "loading";
       setStatus(newStatus);
     };
 
-    updateStatus(Status.LOADING);
+    updateStatus("loading");
 
     try {
       const batch = await fetchWithRetry(photos.length);
 
       if (batch === null) {
-        updateStatus(Status.FINISHED);
+        updateStatus("finished");
         return;
       }
 
       setPhotos((prev) => [...prev, batch]);
-      updateStatus(Status.IDLE);
+      updateStatus("idle");
     } catch {
-      updateStatus(Status.ERROR);
+      updateStatus("error");
     }
     // `photos.length` dependency is essential: it changes `handleFetch` identity after each
     // successful fetch, which causes `sentinelRef` to re-register the IntersectionObserver.
@@ -188,9 +183,9 @@ export default function InfiniteScroll<TPhoto extends Photo>({
             );
           })}
 
-      {status === Status.ERROR && error}
-      {status === Status.LOADING && loading}
-      {status === Status.FINISHED && finished}
+      {status === "error" && error}
+      {status === "loading" && loading}
+      {status === "finished" && finished}
 
       <span ref={sentinelRef} />
     </>
