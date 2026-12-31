@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { clsx, ratio, resolveResponsiveParameter, round, srcSetAndSizes, unwrapParameter } from "../../src/utils";
+import { clsx, ratio, resolveResponsiveParameter, round, srcSetAndSizes, unwrapParameter } from "../../../src/utils";
 
 describe("clsx", () => {
   it("joins truthy strings", () => {

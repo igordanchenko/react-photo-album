@@ -1,8 +1,8 @@
 import { act, renderHook } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import useIntersectionObserver from "../../src/scroll/useIntersectionObserver";
-import { triggerIntersection } from "../test-utils";
+import useIntersectionObserver from "../../../src/scroll/useIntersectionObserver";
+import { triggerIntersection } from "../../test-utils";
 
 describe("useIntersectionObserver", () => {
   it("supports multiple listeners", async () => {

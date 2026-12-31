@@ -13,5 +13,5 @@
     "verbatimModuleSyntax": true,
     "noUncheckedSideEffectImports": true
   },
-  "exclude": ["dev", "dist", "examples"]
+  "exclude": ["dev", "dist", "examples", "test/package"]
 }

@@ -14,9 +14,13 @@ infinite scroll, and ships with full TypeScript types.
 - **Build**: `npm run build` (clean + steamroll + lightningcss)
 - **Dev server**: `npm run dev` (vite dev server using `dev/vite.config.ts`)
 - **Watch mode**: `npm start` (clean + parallel watch builds)
-- **Type check**: `npm run typecheck` (tsc, covers `src`, `test`, and the vitest
-  config; the build only checks `src`)
+- **Type check**: `npm run typecheck` (tsc, covers `src`, `test` except
+  `test/package`, and the vitest configs; the build only checks `src`)
 - **Test**: `npm test` (vitest run, 100% coverage threshold required)
+- **Test build output**: `npm run test:dist` (public API specs against `dist`,
+  requires a build)
+- **Test package**: `npm run test:package` (packs the library and checks types,
+  exports, SSR, and client boundaries as a consumer, requires a build)
 - **Test with UI**: `npm run test:ui`
 - **Lint**: `npm run lint` (runs `lint:js` and `lint:css`)
   - `lint:js`: oxlint, type-aware: `correctness` category + a few opt-ins in
@@ -25,7 +29,8 @@ infinite scroll, and ships with full TypeScript types.
     `stylelint-plugin-use-baseline`, which rejects CSS features newer than the
     Baseline year in `.browserslistrc`
 - **Format**: `npm run format` (oxfmt, writes in place)
-- **Full CI**: `npm run ci` (typecheck + build + test + lint + size)
+- **Full CI**: `npm run ci` (typecheck + build + test + test:dist +
+  test:package + lint + size)
 
 ## Architecture
 
@@ -74,7 +79,12 @@ Keep the `available` year in `stylelint.config.js` in sync with it.
 
 ## Testing
 
-- Tests live in `test/` and use vitest with jsdom environment
+- Tests live in `test/`; the specs use vitest with jsdom environment
+  - `test/api/`: specs that import only the public entries (`src`, `src/ssr`,
+    `src/scroll`, `src/server`); `npm run test:dist` also runs them against
+    `dist`
+  - `test/internal/`: specs that import internal modules; run against `src` only
+  - `test/package/`: checks of the packed library, run by `node --test`
 - `vitest.setup.ts` stubs `ResizeObserver`, `IntersectionObserver`, and
   `HTMLElement` dimensions
 - Coverage thresholds: 100% on all `src/**` files (excluding `index.ts`,

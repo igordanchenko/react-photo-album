@@ -6,14 +6,14 @@ describe("useLayoutEffect", () => {
   afterEach(vi.resetModules);
 
   it("imports React.useLayoutEffect on the client", async () => {
-    expect((await import("../../src/client/hooks/useLayoutEffect")).default).toBe(useLayoutEffect);
+    expect((await import("../../../src/client/hooks/useLayoutEffect")).default).toBe(useLayoutEffect);
   });
 
   it("imports React.useEffect on the server", async () => {
     const globalWindow = globalThis.window;
     globalThis.window = undefined as unknown as typeof globalThis.window;
 
-    expect((await import("../../src/client/hooks/useLayoutEffect")).default).toBe(useEffect);
+    expect((await import("../../../src/client/hooks/useLayoutEffect")).default).toBe(useEffect);
 
     globalThis.window = globalWindow;
   });
