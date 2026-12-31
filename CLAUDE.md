@@ -11,9 +11,11 @@ infinite scroll, and ships with full TypeScript types.
 
 ## Common Commands
 
-- **Build**: `npm run build` (clean + tsc + vite + rollup dts + lightningcss)
+- **Build**: `npm run build` (clean + steamroll + lightningcss)
 - **Dev server**: `npm run dev` (vite dev server using `dev/vite.config.ts`)
 - **Watch mode**: `npm start` (clean + parallel watch builds)
+- **Type check**: `npm run typecheck` (tsc, covers `src`, `test`, and the vitest
+  config; the build only checks `src`)
 - **Test**: `npm test` (vitest run, 100% coverage threshold required)
 - **Test with UI**: `npm run test:ui`
 - **Lint**: `npm run lint` (runs `lint:js` and `lint:css`)
@@ -23,7 +25,7 @@ infinite scroll, and ships with full TypeScript types.
     `stylelint-plugin-use-baseline`, which rejects CSS features newer than the
     Baseline year in `.browserslistrc`
 - **Format**: `npm run format` (oxfmt, writes in place)
-- **Full CI**: `npm run ci` (build + test + lint + size)
+- **Full CI**: `npm run ci` (typecheck + build + test + lint + size)
 
 ## Architecture
 
@@ -60,9 +62,12 @@ The library ships multiple entry points: `.` (main), `./ssr`, `./scroll`,
 
 ### Build Pipeline
 
-TypeScript check → Vite library build (multiple entries, no minification,
-`"use client"` directives via inline Rollup plugin) → Rollup DTS bundling →
+`steamroll` (flattens the source into a few chunks and emits `.js` and `.d.ts`
+with the project's own `tsc`; entries come from `exports` in `package.json`) →
 `lightningcss-build` (bundles `@import`s, lowers nesting, minifies).
+
+`"use client"` directives live in the `index.ts` files of the client modules.
+steamroll keeps them, and never mixes client and server code in one chunk.
 
 Browser targets come from `.browserslistrc` (`baseline 2022 with downstream`).
 Keep the `available` year in `stylelint.config.js` in sync with it.
