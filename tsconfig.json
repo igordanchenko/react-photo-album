@@ -11,6 +11,7 @@
     "skipLibCheck": true,
     "moduleDetection": "force",
     "verbatimModuleSyntax": true,
+    "allowImportingTsExtensions": true,
     "noUncheckedSideEffectImports": true
   },
   "exclude": ["dev", "dist", "examples", "test/package"]
