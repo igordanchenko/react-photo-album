@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
@@ -22,9 +22,23 @@ assert.deepEqual(Object.keys(scroll), ["default"]);
 assert.deepEqual(Object.keys(server), ["default"]);
 assert.deepEqual(Object.keys(ssr), ["default"]);
 
-for (const name of ["rows", "columns", "masonry", "styles"]) {
-  const entry = `react-photo-album/${name}.css`;
-  assert.ok(existsSync(new URL(import.meta.resolve(entry))), `${entry} does not exist`);
+// read by path, because the package does not export its package.json
+const manifest = new URL("node_modules/react-photo-album/package.json", import.meta.url);
+const entries = Object.keys(JSON.parse(readFileSync(manifest, "utf8")).exports);
+
+assert.deepEqual(entries.sort(), [
+  ".",
+  "./columns.css",
+  "./masonry.css",
+  "./rows.css",
+  "./scroll",
+  "./server",
+  "./ssr",
+  "./styles.css",
+]);
+for (const entry of entries) {
+  const url = new URL(import.meta.resolve(`react-photo-album${entry.slice(1)}`));
+  assert.ok(existsSync(url), `${entry} does not exist`);
 }
 
 const photos = [{ src: "photo.jpg", width: 3, height: 2 }];
