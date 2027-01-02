@@ -1,4 +1,4 @@
-@import "modules/common.css";
-@import "modules/rows.css";
-@import "modules/columns.css";
-@import "modules/masonry.css";
+@import "_common.css";
+@import "_rows.css";
+@import "_columns.css";
+@import "_masonry.css";

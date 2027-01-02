@@ -64,7 +64,7 @@
     "typecheck": "tsc && tsc -p dev",
     "build": "npm-run-all clean build:*",
     "build:js": "steamroll",
-    "build:css": "lightningcss-build \"src/styles/*.css\"",
+    "build:css": "lightningcss-build \"src/**/*.css\"",
     "start": "npm-run-all clean --parallel \"build:* -- -w\"",
     "ci": "npm-run-all typecheck build test test:dist test:package lint size",
     "lint": "npm-run-all lint:*",
