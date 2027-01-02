@@ -14,8 +14,8 @@ infinite scroll, and ships with full TypeScript types.
 - **Build**: `npm run build` (clean + steamroll + lightningcss)
 - **Dev server**: `npm run dev` (vite dev server using `dev/vite.config.ts`)
 - **Watch mode**: `npm start` (clean + parallel watch builds)
-- **Type check**: `npm run typecheck` (tsc, covers `src`, `test` except
-  `test/package`, and the vitest configs; the build only checks `src`)
+- **Type check**: `npm run typecheck` (tsc, covers `src`, `dev`, the vitest
+  configs, and `test` except `test/package`; the build only checks `src`)
 - **Test**: `npm test` (vitest run, 100% coverage threshold required)
 - **Test build output**: `npm run test:dist` (public API specs against `dist`,
   requires a build)

@@ -61,7 +61,7 @@
   "scripts": {
     "prepare": "husky",
     "clean": "rimraf dist",
-    "typecheck": "tsc",
+    "typecheck": "tsc && tsc -p dev",
     "build": "npm-run-all clean build:*",
     "build:js": "steamroll",
     "build:css": "lightningcss-build \"src/styles/*.css\"",
